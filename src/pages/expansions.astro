@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Source {
+  label: string;
+  href: string;
+}
+
+const actors = [
+  { emoji: '🐦', name: 'Polly Packet', target: 'ネットワーク・インフラ' },
+  { emoji: '🦝', name: 'Zero-Day Raccoon', target: 'アプリケーション・ランタイム' },
+  { emoji: '🐱', name: 'Inside Cat', target: 'データ・データベース' },
+  { emoji: '🐶', name: 'Bad Doggo', target: 'ID・アクセス管理' },
+];
+
+const securitySources: Source[] = [
+  { label: 'AWS BuilderCards セキュリティ拡張パック ポケットガイド (Qiita)', href: 'https://qiita.com/AyaKunisawa/items/b1e0f43e8ab9b49ba053' },
+  { label: 'AWS Security Fundamentals with AWS BuilderCards Security Expansion Pack (DEV Community)', href: 'https://dev.to/aws-builders/aws-security-fundamentals-with-aws-buildercards-security-expansion-pack-1c37' },
+  { label: '日本語ルールブック（JAWS-UG Chiba 作成）', href: 'https://drive.google.com/file/d/1EZ2A2ixkde1GoalvvUanH7TpTcDhXzI3/view?usp=sharing' },
+];
+
+const otherPacks = [
+  {
+    name: 'Resilience Expansion',
+    emoji: '🌪️',
+    color: 'border-teal-500',
+    summary:
+      '全員で 1 つのチームとしてアーキテクチャを組む協力型ルール。ラウンドの終わりごとにカオスイベントが起き、後半ほど難しくなる。全イベントを解決したときの Resilience ポイントがチームのスコアになる。',
+    notes: [
+      '4 人のキャラクターがそれぞれ固有の能力を持つ',
+      'カオスイベントの例として Elastic Disaster Recovery・ECS・EKS が登場する',
+      're:Invent 2023 のブースで配布。ルール PDF は公式サイトから入手できる',
+      '2nd Edition の基本セットと組み合わせられるかは未確認',
+    ],
+    sources: [
+      { label: '公式ページ（AWS GameTech）', href: 'https://aws.amazon.com/gametech/buildercards/resilience' },
+      { label: 'ルール PDF', href: 'https://pages.awscloud.com/rs/112-TZM-766/images/AWSBuilderCards-Rules-Resilience.pdf' },
+    ],
+  },
+  {
+    name: 'Generative AI Add-On Pack',
+    emoji: '🤖',
+    color: 'border-indigo-500',
+    summary:
+      '生成 AI と AWS アーキテクチャの関係を学ぶためのアドオン。BuilderCards 50 枚と Mission カードが入っている。Mission カードの QR コードからベストプラクティスやソリューションのページを開ける。',
+    notes: [
+      'Mission カードは任意。達成するとボーナスポイントが入る',
+      '空白の BuilderCards 5 枚と空白の Mission カード 2 枚が付属',
+      're:Invent 2024 のブースで配布',
+      'AWS ブログは 2nd Edition 向けと書いているが、1st Edition 向けとする記事もある',
+    ],
+    sources: [
+      { label: 'AWS News Blog（2024/11）', href: 'https://aws.amazon.com/blogs/aws/aws-buildercards-second-edition-available-at-reinvent-2024-and-online' },
+    ],
+  },
+  {
+    name: "Builder's Galore",
+    emoji: '☁️',
+    color: 'border-sky-500',
+    summary:
+      'クラウドネイティブなアーキテクチャに焦点を当てた拡張。Security 拡張と一緒に re:Invent 2025 で初公開された。',
+    notes: [
+      'Security 拡張と併用すると、オンプレミスの Starter カードなしのクラウドネイティブな状態から始められる',
+      'カード構成やルールの詳細は未公開',
+    ],
+    sources: [
+      { label: 'DEV Community', href: 'https://dev.to/aws-builders/aws-security-fundamentals-with-aws-buildercards-security-expansion-pack-1c37' },
+      { label: 'Qiita', href: 'https://qiita.com/AyaKunisawa/items/b1e0f43e8ab9b49ba053' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="拡張パック" description="AWS BuilderCards v2 の拡張パック（Security / Resilience / Generative AI / Builder's Galore）の概要">
+  <h1 class="text-2xl md:text-3xl font-bold mb-2">拡張パック</h1>
+  <p class="text-gray-600 mb-4">基本セットに追加して遊べる拡張パックの概要</p>
+  <p class="text-sm text-gray-500 bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-3">
+    ⚠️ 拡張パックには公式のカードリストが公開されていないものが多く、このページは公開されている記事をもとにまとめています。
+    内容は変わる場合があるため、最新の情報は各出典を確認してください。拡張パックのカードは「カード一覧」ページには含めていません。
+  </p>
+
+  <p class="text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-lg p-3 mb-8" data-testid="expansions-wip">
+    🚧 各パックのカード一覧は準備中です。情報が確認でき次第追加します。
+  </p>
+
+  <div class="space-y-8">
+    <!-- Security Expansion -->
+    <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 md:p-6" data-testid="pack-security">
+      <h2 class="text-xl font-bold mb-1">🛡️ Security Expansion Pack（セキュリティ拡張パック）</h2>
+      <p class="text-sm text-gray-500 mb-4">re:Invent 2025 で初公開 / 日本語ルールブックあり</p>
+
+      <div class="space-y-5 text-sm md:text-base text-gray-700">
+        <p>
+          Well-Architected フレームワークの「セキュリティの柱」がテーマです。
+          ペットアクターが起こすセキュリティインシデントを、自分が組んだアーキテクチャで<strong>検知</strong>して<strong>対応</strong>します。
+        </p>
+
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+          <p class="font-bold text-red-800">単体では遊べません</p>
+          <p class="text-sm mt-1">2nd Edition の基本セットと組み合わせて使います。</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-2">📦 内容物</h3>
+          <ul class="grid sm:grid-cols-2 gap-2 text-sm">
+            <li class="bg-gray-50 rounded-lg p-3">🃏 イベントカード 40 枚（ペットアクター 4 種 × 10 枚）</li>
+            <li class="bg-gray-50 rounded-lg p-3">💀 PWNED カード 10 枚</li>
+            <li class="bg-gray-50 rounded-lg p-3">🎲 サイコロ 1 個</li>
+            <li class="bg-gray-50 rounded-lg p-3">🗺️ プレイマット（コンソール、プレイヤーマット）</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-2">🐾 ペットアクター（攻撃者）</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {actors.map((a) => (
+              <div class="border border-gray-200 rounded-lg p-3 text-center">
+                <div class="text-3xl">{a.emoji}</div>
+                <p class="font-bold text-sm mt-1">{a.name}</p>
+                <p class="text-xs text-gray-500 mt-0.5">{a.target}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-2">🔄 セキュリティイベントの流れ</h3>
+          <div class="grid gap-3">
+            <div class="flex gap-3 items-start bg-gray-50 rounded-lg p-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-red-500 text-white text-sm font-bold flex items-center justify-center">1</span>
+              <div>
+                <p class="font-bold">Well-Architected カードを獲得したら発生</p>
+                <p class="text-sm text-gray-600">購入フェーズで Well-Architected カードを獲得したときだけ、サイコロを振ってイベントカードを引く。</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start bg-gray-50 rounded-lg p-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-red-500 text-white text-sm font-bold flex items-center justify-center">2</span>
+              <div>
+                <p class="font-bold">DETECTION（検知）と RESPONSE（対応）を確認</p>
+                <p class="text-sm text-gray-600">
+                  自分のアーキテクチャに条件のサービスがあるか確認する。箇条書きはどれか 1 つ（OR）、「+」は両方（AND）が必要。
+                  例：検知は CloudWatch、対応は EventBridge + Lambda。
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start bg-gray-50 rounded-lg p-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-red-500 text-white text-sm font-bold flex items-center justify-center">3</span>
+              <div>
+                <p class="font-bold">IMPACT（結果）を適用</p>
+                <ul class="text-sm text-gray-600 mt-1 space-y-1">
+                  <li>✅ 検知と対応の両方を満たす → 獲得をもう 1 回行える</li>
+                  <li>⚠️ 片方だけ満たす → 次のターンの手札が 5 枚から 4 枚に減る</li>
+                  <li>❌ どちらも満たさない → PWNED カードを受け取る</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+          <h3 class="font-bold text-green-800 mb-1">🏆 勝利条件</h3>
+          <p class="text-sm">
+            Well-Architected カードのポイント合計から PWNED カードの枚数（1 枚につき 1 点）を引いた点数が最も高い人の勝ち。
+            同点なら BuilderCards の枚数が多い人の勝ち。
+          </p>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <h3 class="font-bold text-blue-800 mb-1">💡 初心者向けヒント</h3>
+          <p class="text-sm">
+            検知役の CloudWatch・CloudTrail、対応役の EventBridge・Lambda、守りの IAM・WAF・GuardDuty を意識して集めると、PWNED を受け取りにくくなります。
+          </p>
+        </div>
+
+        <div class="text-xs text-gray-500">
+          <p class="font-semibold mb-1">出典・参考</p>
+          <ul class="space-y-0.5">
+            {securitySources.map((s) => (
+              <li><a href={s.href} class="underline hover:text-gray-700" target="_blank" rel="noopener">{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other packs -->
+    <section>
+      <h2 class="text-xl font-bold mb-3">その他の拡張パック</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        {otherPacks.map((p) => (
+          <div class={`bg-white rounded-xl shadow-sm border border-gray-200 border-t-4 ${p.color} p-5 flex flex-col`} data-testid={`pack-${p.name}`}>
+            <h3 class="font-bold text-lg mb-2">{p.emoji} {p.name}</h3>
+            <p class="text-sm text-gray-700 mb-3">{p.summary}</p>
+            <ul class="text-sm text-gray-600 space-y-1 list-disc list-inside mb-3 flex-1">
+              {p.notes.map((n) => <li>{n}</li>)}
+            </ul>
+            <div class="text-xs text-gray-500">
+              <p class="font-semibold mb-1">出典</p>
+              <ul class="space-y-0.5">
+                {p.sources.map((s) => (
+                  <li><a href={s.href} class="underline hover:text-gray-700" target="_blank" rel="noopener">{s.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- How to get -->
+    <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 md:p-6">
+      <h2 class="text-xl font-bold mb-3">🎁 入手方法</h2>
+      <ul class="text-sm md:text-base text-gray-700 space-y-2 list-disc list-inside">
+        <li>拡張パックは主に AWS re:Invent などのイベントで配布されています。Amazon.co.jp では販売されていません。</li>
+        <li>
+          日本では JAWS-UG の BuilderCards ワークショップで遊べることがあります（
+          <a href="https://jaws-ug.jp/calendar/" class="underline text-blue-700" target="_blank" rel="noopener">JAWS-UG イベントカレンダー</a>）。
+        </li>
+        <li>カード本体の印刷用データは公開されていません。ルール PDF は公式サイトからダウンロードできます。</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
