@@ -1,0 +1,20 @@
+---
+import ServiceIcon from './ServiceIcon.astro';
+import CardTooltip from './CardTooltip.astro';
+
+interface Props {
+  name: string;
+  count: number;
+  icon: string;
+  description: string;
+}
+
+const { name, count, icon, description } = Astro.props;
+---
+
+<li class="relative group flex items-center gap-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 cursor-pointer" data-tooltip-card>
+  <ServiceIcon name={icon} size={32} />
+  <span class="flex-1">{name}</span>
+  <span class="font-bold">×{count}</span>
+  <CardTooltip text={description} />
+</li>

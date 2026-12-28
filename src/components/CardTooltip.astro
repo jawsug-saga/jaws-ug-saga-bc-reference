@@ -1,0 +1,25 @@
+---
+// 親要素に class="relative group" と data-tooltip-card を付けて使う。
+// PC ではホバー、スマートフォンではタップで開く。
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="tooltip-bubble absolute left-0 right-0 top-full mt-2 z-30 hidden group-hover:block bg-gray-900 dark:bg-black text-white text-xs rounded-lg p-3 shadow-lg leading-relaxed pointer-events-none max-sm:-left-2 max-sm:-right-2">
+  <div class="absolute -top-1.5 left-6 w-3 h-3 bg-gray-900 dark:bg-black rotate-45"></div>
+  {text}
+</div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const card = (e.target as HTMLElement).closest('[data-tooltip-card]');
+    const tooltip = card?.querySelector('.tooltip-bubble');
+    document.querySelectorAll('.tooltip-bubble.show').forEach((t) => {
+      if (t !== tooltip) t.classList.remove('show');
+    });
+    tooltip?.classList.toggle('show');
+  });
+</script>

@@ -467,6 +467,32 @@ const en: Record<string, string> = {
     "JAWS-UG event calendar",
   "カード本体の印刷用データは公開されていません。ルール PDF は公式サイトからダウンロードできます。":
     "Print files for the cards are not public. You can download the rules PDFs from the official site.",
+  "ログを自動で集めて関連づけ、セキュリティ上の問題の原因や影響範囲を調査しやすくする。":
+    "Collects and links log data automatically, making it easier to investigate the cause and scope of security issues.",
+  "AWS のログや通信を継続的に分析し、不正アクセスやマルウェアなどの脅威を検出する。":
+    "Continuously analyzes AWS logs and network activity to detect threats such as unauthorized access and malware.",
+  "EC2、コンテナイメージ、Lambda の脆弱性や意図しないネットワーク公開を自動で検査する。":
+    "Automatically scans EC2, container images, and Lambda for vulnerabilities and unintended network exposure.",
+  "AWS リソースの設定変更を記録し、ルールに沿っているかを継続的に評価する。":
+    "Records configuration changes to AWS resources and continuously checks them against your rules.",
+  "AWS 上で使えるマネージド Microsoft Active Directory。既存のユーザー管理やドメイン参加を引き継げる。":
+    "Managed Microsoft Active Directory on AWS. Keeps your existing user management and domain joins working.",
+  "誰がどの AWS リソースに何をできるかを制御する。ユーザー、ロール、ポリシーで権限を管理する。":
+    "Controls who can do what on which AWS resources, using users, roles, and policies.",
+  "データの暗号化に使う鍵を作成・管理する。多くの AWS サービスと連携して保存データを暗号化できる。":
+    "Creates and manages encryption keys. Works with many AWS services to encrypt data at rest.",
+  "VPC の通信を検査し、不正な通信を遮断するマネージドファイアウォール。":
+    "A managed firewall that inspects VPC traffic and blocks unwanted connections.",
+  "複数の AWS アカウントを一元管理する。組織全体に権限の上限を設定し、請求もまとめられる。":
+    "Manages multiple AWS accounts centrally. Sets permission limits across the organization and consolidates billing.",
+  "パスワードや API キーを安全に保管する。自動ローテーションで定期的に更新できる。":
+    "Stores passwords and API keys securely, and can rotate them automatically.",
+  "複数のセキュリティサービスの検出結果を集約し、優先して対応すべき問題を見つけやすくする。":
+    "Brings together findings from multiple security services so you can see which issues to fix first.",
+  "DDoS 攻撃への高度な保護を提供する有料サービス。専門チームの支援も受けられる。":
+    "A paid service with advanced protection against DDoS attacks, including help from a specialist team.",
+  "Web アプリへのリクエストを検査し、SQL インジェクションやクロスサイトスクリプティングなどの攻撃を防ぐ。":
+    "Inspects requests to web apps and blocks attacks such as SQL injection and cross-site scripting.",
   // guide
   "AWS BuilderCards 2nd Edition の準備、手番の流れ、最初のゲームで役立つ戦略を公式ルールに沿って解説":
     "Setup, turn flow, and first-game strategy for AWS BuilderCards 2nd Edition, based on the official rules",
