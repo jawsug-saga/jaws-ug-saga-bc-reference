@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* スクロールバーなど、ブラウザ標準の部品もテーマに合わせる */
+:root {
+  color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+}
+
 /* Tooltip show class for mobile tap */
 .tooltip-bubble.show {
   display: block !important;

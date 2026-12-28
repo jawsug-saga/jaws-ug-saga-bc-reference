@@ -29,15 +29,17 @@ npm run build
 
 Cloudflare Workers（jawsug-saga アカウント）にデプロイします。公開 URL は https://builder-cards.jawsug-saga.workers.dev です。
 
+main にマージすると、Workers Builds が自動でビルドしてデプロイします。手動でデプロイする場合:
+
 ```bash
 npm run deploy
 ```
 
-事前に `npx wrangler login` で jawsug-saga アカウントへのアクセスを許可してください。
+手動の場合は、事前に `npx wrangler login` で jawsug-saga アカウントへのアクセスを許可してください。
 
 - ビルドコマンド: `npm run build`
 - 出力ディレクトリ: `dist/`
-- Node.js バージョン: 18 以上
+- Node.js バージョン: 22.23.4 以上（Astro 7 の要件。`.node-version` で 24 を指定）
 
 ローカルで Cloudflare Workers 環境を試す場合:
 
@@ -54,8 +56,9 @@ npm run workers:dev
 ├── src/
 │   ├── components/     # 共通コンポーネント
 │   ├── data/           # カード・コンボ・パターンデータ
+│   ├── i18n/           # 日英の切り替えと英訳 (en.ts)
 │   ├── layouts/        # ページレイアウト
-│   ├── pages/          # ページ (index, cards, cheatsheet, guide)
+│   ├── pages/[...lang]/ # ページ (index, cards, cheatsheet, guide, expansions)
 │   └── styles/         # グローバル CSS
 ├── astro.config.mjs
 ├── tailwind.config.mjs
@@ -70,7 +73,18 @@ npm run workers:dev
 | ホーム | `/` | サイト概要、ナビゲーション |
 | カード一覧 | `/cards/` | 36サービスカードをカテゴリ別に表示 |
 | チートシート | `/cheatsheet/` | EC2/Lambda/S3を軸としたおすすめコンボ |
-| 初心者ガイド | `/guide/` | ゲームの流れ、戦略ヒント |
+| 初心者ガイド | `/guide/` | 公式ルールに沿った準備・手番の流れ、戦略 |
+| 拡張パック | `/expansions/` | 拡張パックの概要とカード一覧 |
+
+英語版は、それぞれ `/en/` 以下（例: `/en/cards/`）にあります。
+
+## 日本語と英語
+
+ページやデータには日本語を書き、`t('日本語')` で表示します。英訳は `src/i18n/en.ts` に、日本語の原文をキーにして書きます。英訳がない文があると、ビルドが失敗します。
+
+## ダークモード
+
+最初は OS の設定に従い、ヘッダーのボタンで切り替えると、選んだテーマをブラウザに保存します。印刷は常にライト表示です。
 
 ## 参考リンク
 

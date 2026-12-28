@@ -1,0 +1,227 @@
+---
+import { langPaths, useLang } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceIcon from '../../components/ServiceIcon.astro';
+
+export const getStaticPaths = () => langPaths;
+const { lang, t } = useLang(Astro.params.lang);
+
+const basics = [
+  '👥 プレイヤー：2〜4人',
+  '⏱️ プレイ時間：20〜30分',
+  '🃏 カード総数：143枚',
+  '🎯 目的：Well-Architected ポイントを最も多く集める',
+];
+
+const cardTypes = [
+  {
+    title: 'Starter カード（40枚 = 10枚 × 4色）',
+    body: '最初から持っているオンプレミスのカード。Virtual Machine や Bare Metal Host など。AWS のカードが増えてきたら、退役させてデッキから減らしていく。',
+    border: 'border-blue-500',
+    heading: 'text-blue-800 dark:text-blue-200',
+  },
+  {
+    title: 'Builder カード（91枚・36種）',
+    body: 'AWS サービスのカード。無料のカードと、獲得にクレジットが必要なコストカード（★）がある。並べて出すとアーキテクチャになり、クレジットや追加効果を生む。',
+    border: 'border-orange-500',
+    heading: 'text-orange-800 dark:text-orange-200',
+  },
+  {
+    title: 'Well-Architected カード（12枚）',
+    body: '勝敗を決めるポイント。1 ポイント（3 クレジット）が 7 枚、3 ポイント（8 クレジット）が 5 枚。1 ポイントの山がなくなると、3 ポイントのカードを獲得できるようになる。',
+    border: 'border-green-500',
+    heading: 'text-green-800 dark:text-green-200',
+  },
+];
+
+const setup = [
+  '各プレイヤーが色を 1 つ選び、その色の Starter カード 10 枚を受け取る',
+  'Well-Architected カードを人数に合わせて減らす。右上の人数アイコンを見て、2 人なら「2」だけ、3 人なら「2」と「3」、4 人なら全部を使う',
+  'Well-Architected カードは、1 ポイントを上、3 ポイントを下にして表向きに重ねる',
+  'Builder カードを無料とコストありに分け、それぞれシャッフルして山札にする',
+  '無料の山から 4 種類、コストありの山から 1 種類を表向きに並べる。これが「コンソール」。同じカードが出たら重ねて、5 種類そろうまで引く',
+  '各自の 10 枚をシャッフルして裏向きの山札（リソース）にし、5 枚引いて手札にする',
+  '最初の人を決める。公式のおすすめは「AWS 認定の数が一番少ない人」。そこから時計回りに進む',
+];
+
+const phases = [
+  {
+    title: 'ビルド（カードを出す）',
+    points: [
+      '最初に手札 5 枚を確認する。Builder カードが Starter カードより多ければ、Starter カードを 1 枚退役できる（任意）',
+      '手札のカードを場に出す。1 枚だけでもよく、組み合わせてアーキテクチャにすると追加効果が出る',
+      '「カードを 1 枚引く」効果はすぐに使う。引いたカードも続けて出せる',
+      '出したカードと効果のクレジットを合計する',
+    ],
+  },
+  {
+    title: '獲得（カードを 1 枚選ぶ）',
+    points: [
+      '獲得できるのは 1 手番に 1 枚。無料のカード、コストカード、Well-Architected カードのどれかを選ぶ',
+      '「追加の獲得」効果があれば、その分だけ多く獲得できる',
+      '無料のカードは、コンソールの代わりに山札から裏向きのまま取ってもよい。ただし選び直しはできない',
+      'Builder カードは捨て札に、Well-Architected カードは自分のポイント置き場に置く。空いたコンソールはすぐに補充する',
+    ],
+  },
+  {
+    title: '終了（手札を入れ替える）',
+    points: [
+      '出したカードと残った手札を、すべて捨て札に置く',
+      '山札から 5 枚引く。足りなくなったら、捨て札をシャッフルして新しい山札にする',
+    ],
+  },
+];
+
+const stages = [
+  {
+    title: '序盤：コンピューティングを集める',
+    body: 'EC2・Lambda・ECS・EKS・Fargate は、多くのカードの組み合わせ相手になる。迷ったら枚数が多く、無料で 2 クレジットを生む EC2 から。カードを引ける効果も早めに取ると、手札が 5 枚より増えて組み合わせやすい。',
+  },
+  {
+    title: '中盤：Starter を減らし、1 ポイントを取る',
+    body: '退役の条件を満たしたら、Starter カードを減らして強いカードが回ってくる回数を増やす。3 クレジットに届いたら、1 ポイントのカードも狙い始める。',
+  },
+  {
+    title: '終盤：8 クレジットで 3 ポイントを取り続ける',
+    body: '1 ポイントの山がなくなったら 3 ポイントの取り合いになる。毎手番 8 クレジットを出せるデッキを、それまでに作っておくのが理想。',
+  },
+];
+
+const mistakes = [
+  { wrong: 'クレジットが足りれば何枚でも獲得できる', right: '1 手番に 1 枚。増やせるのは「追加の獲得」効果があるときだけ。' },
+  { wrong: 'コストカードは手番のたびにコストがかかる', right: 'クレジットを払うのは獲得するときの 1 回だけ。' },
+  { wrong: 'Starter カードはいつでも退役できる', right: '手番の最初の手札 5 枚で、Builder カードのほうが多いときに 1 枚だけ。退役したら、その手番に必ず 1 枚以上獲得する。退役した分の手札は補充しない。' },
+  { wrong: '1 枚のカードを何枚とでも組み合わせられる', right: '組み合わせは原則 1 対 1。「〜との組み合わせごとに」と書かれたカードだけ、複数と組み合わせられる。' },
+  { wrong: 'Well-Architected カードはデッキに混ざる', right: '通常は自分のポイント置き場に置く。デッキに入れるのは、長く遊びたいときの選択ルール。' },
+  { wrong: '最後の 1 ポイントを何も考えずに取る', right: '取ると 3 ポイントの山が開き、次の人が先に狙える。次の人が 8 クレジットを出せそうか見てから決める。' },
+];
+
+const sources = [
+  { label: '公式ルール PDF（2nd Edition・2025年4月版・英語）', href: 'https://pages.awscloud.com/rs/112-TZM-766/images/awsi-2025-AWSBuilderCards-Rules.pdf' },
+  { label: "公式 Builder's Guideline PDF（組み合わせの例・英語）", href: 'https://pages.awscloud.com/rs/112-TZM-766/images/AWS-BuilderCards-BuildersGuideline.pdf?version=1' },
+  { label: 'AWS BuilderCards 2nd Edition の遊び方（builders.flash・2025年9月）', href: 'https://aws.amazon.com/jp/builders-flash/202509/builder-cards-2nd-edition/' },
+  { label: 'AWS BuilderCards (2nd Edition) ポケットガイド（Qiita・2026年3月更新）', href: 'https://qiita.com/AyaKunisawa/items/a621c405f7421b721a74' },
+  { label: 'AWS BuilderCards 2nd Edition攻略（note・2026年8月追記）', href: 'https://note.com/sekimoriko/n/n7a53b081272a' },
+];
+
+const section = 'bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5 md:p-6';
+---
+
+<BaseLayout lang={lang} title={t('初心者ガイド')} description={t('AWS BuilderCards 2nd Edition の準備、手番の流れ、最初のゲームで役立つ戦略を公式ルールに沿って解説')}>
+  <h1 class="text-2xl md:text-3xl font-bold mb-2">{t('初心者ガイド')}</h1>
+  <p class="text-gray-600 dark:text-gray-300 mb-8">{t('初めて遊ぶ人向けに、公式ルールに沿って準備から戦略までをまとめました')}</p>
+
+  <div class="space-y-8">
+    <section class={section} data-testid="guide-overview">
+      <h2 class="text-xl font-bold mb-3">{t('🎮 どんなゲーム？')}</h2>
+      <p class="text-sm md:text-base text-gray-700 dark:text-gray-200">
+        {t('AWS サービスのカードを集めて自分のデッキを育てる、デッキ構築型のカードゲームです。カードを組み合わせてクレジットを生み出し、Well-Architected カードを獲得します。Well-Architected カードがすべてなくなったら終了で、合計ポイントが最も多い人の勝ちです。')}
+      </p>
+      <ul class="grid sm:grid-cols-2 gap-2 text-sm bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 mt-4">
+        {basics.map((b) => <li>{t(b)}</li>)}
+      </ul>
+    </section>
+
+    <section class={section} data-testid="guide-card-types">
+      <h2 class="text-xl font-bold mb-3">{t('🃏 カードは3種類')}</h2>
+      <div class="space-y-4">
+        {cardTypes.map((c) => (
+          <div class={`border-l-4 ${c.border} pl-4`}>
+            <h3 class={`font-bold ${c.heading}`}>{t(c.title)}</h3>
+            <p class="text-sm text-gray-700 dark:text-gray-200 mt-1">{t(c.body)}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-4">{t('公式ルールには Mission カードもありますが、使うかどうかは任意です。初めて遊ぶときは、なしで始めるのがおすすめです。')}</p>
+    </section>
+
+    <section class={section} data-testid="guide-setup">
+      <h2 class="text-xl font-bold mb-3">{t('⚙️ 準備')}</h2>
+      <ol class="space-y-2 text-sm md:text-base text-gray-700 dark:text-gray-200 list-decimal pl-5">
+        {setup.map((s) => <li>{t(s)}</li>)}
+      </ol>
+      <p class="text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 mt-4">
+        {t('💡 日本の解説記事では、始める前に各自が無料のカードを 2 枚ずつ選び、12 枚のデッキで始める方法も紹介されています。公式ルール PDF にはない手順なので、全員で決めてから始めましょう。')}
+      </p>
+    </section>
+
+    <section class={section} data-testid="guide-turn">
+      <h2 class="text-xl font-bold mb-3">{t('🔄 手番は3つのフェーズ')}</h2>
+      <div class="grid gap-3">
+        {phases.map((p, i) => (
+          <div class="flex gap-3 items-start bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-blue-600 text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
+            <div>
+              <h3 class="font-bold">{t(p.title)}</h3>
+              <ul class="text-sm text-gray-600 dark:text-gray-300 mt-1 space-y-1 list-disc pl-4">
+                {p.points.map((x) => <li>{t(x)}</li>)}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class={section} data-testid="guide-example">
+      <h2 class="text-xl font-bold mb-3">{t('🧮 クレジットの数え方')}</h2>
+      <p class="text-sm md:text-base text-gray-700 dark:text-gray-200 mb-3">{t('CloudFront と S3 を組み合わせて出した場合の例です。')}</p>
+      <div class="flex flex-wrap items-center gap-2 text-sm">
+        <span class="inline-flex items-center gap-2 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
+          <ServiceIcon name="Arch_Amazon-CloudFront_64.svg" size={28} />
+          <span>CloudFront <strong>2</strong></span>
+        </span>
+        <span class="text-gray-500 dark:text-gray-400">+</span>
+        <span class="inline-flex items-center gap-2 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
+          <ServiceIcon name="Arch_Amazon-Simple-Storage-Service_64.svg" size={28} />
+          <span>S3 <strong>2</strong></span>
+        </span>
+        <span class="text-gray-500 dark:text-gray-400">=</span>
+        <strong>{t('4 クレジット ＋ カードを 1 枚引く')}</strong>
+      </div>
+      <p class="text-sm text-gray-600 dark:text-gray-300 mt-3">{t('引いたカードもこの手番で出せます。たとえば EC2 を引いて出せば、さらに 2 クレジット増えて合計 6 クレジットです。')}</p>
+    </section>
+
+    <section class={section} data-testid="guide-end">
+      <h2 class="text-xl font-bold mb-3">{t('🏆 ゲームの終わりと勝敗')}</h2>
+      <ul class="text-sm md:text-base text-gray-700 dark:text-gray-200 space-y-1 list-disc pl-5">
+        <li>{t('最後の Well-Architected カードが獲得されたら、ゲーム終了')}</li>
+        <li>{t('Well-Architected ポイントの合計が最も多い人の勝ち')}</li>
+        <li>{t('同点なら、Builder カードの枚数が多い人の勝ち')}</li>
+      </ul>
+    </section>
+
+    <section class={section} data-testid="guide-strategy">
+      <h2 class="text-xl font-bold mb-3">{t('💡 最初のゲームの進め方')}</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        {stages.map((s) => (
+          <div class="bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 rounded-lg p-4">
+            <h3 class="font-bold text-orange-800 dark:text-orange-200 mb-2">{t(s.title)}</h3>
+            <p class="text-sm text-gray-700 dark:text-gray-200">{t(s.body)}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">{t('戦略は、プレイヤーによる攻略記事を参考にした一例です。公式の推奨ではありません。')}</p>
+    </section>
+
+    <section class={section} data-testid="guide-mistakes">
+      <h2 class="text-xl font-bold mb-3">{t('⚠️ 間違えやすいポイント')}</h2>
+      <dl class="grid md:grid-cols-2 gap-3 text-sm">
+        {mistakes.map((m) => (
+          <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+            <dt class="font-bold">❌ {t(m.wrong)}</dt>
+            <dd class="text-gray-700 dark:text-gray-200 mt-1">✅ {t(m.right)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <div class="text-xs text-gray-500 dark:text-gray-400">
+      <p class="font-semibold mb-1">{t('出典・参考')}</p>
+      <ul class="space-y-0.5">
+        {sources.map((s) => (
+          <li><a href={s.href} class="underline hover:text-gray-700 dark:hover:text-gray-200" target="_blank" rel="noopener">{t(s.label)}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</BaseLayout>
