@@ -6,7 +6,7 @@ AWS BuilderCards v2 を初めてプレイする人向けのリファレンスサ
 
 - [Astro](https://astro.build/) - 静的サイトジェネレーター
 - [Tailwind CSS](https://tailwindcss.com/) - ユーティリティファースト CSS
-- [Cloudflare Pages](https://pages.cloudflare.com/) - ホスティング
+- [Cloudflare Workers](https://workers.cloudflare.com/)（Static Assets） - ホスティング
 
 ## ローカル開発
 
@@ -27,23 +27,23 @@ npm run build
 
 ## デプロイ
 
-Cloudflare Pages にデプロイします。
+Cloudflare Workers（jawsug-saga アカウント）にデプロイします。公開 URL は https://builder-cards.jawsug-saga.workers.dev です。
 
 ```bash
 npm run deploy
 ```
 
-初回は Cloudflare のプロジェクト作成を求められます。以降は同コマンドで更新されます。
+事前に `npx wrangler login` で jawsug-saga アカウントへのアクセスを許可してください。
 
 - ビルドコマンド: `npm run build`
 - 出力ディレクトリ: `dist/`
 - Node.js バージョン: 18 以上
 
-ローカルで Cloudflare Pages 環境を試す場合:
+ローカルで Cloudflare Workers 環境を試す場合:
 
 ```bash
 npm run build
-npm run pages:dev
+npm run workers:dev
 ```
 
 ## ディレクトリ構造
@@ -59,7 +59,7 @@ npm run pages:dev
 │   └── styles/         # グローバル CSS
 ├── astro.config.mjs
 ├── tailwind.config.mjs
-├── wrangler.toml       # Cloudflare Pages 設定
+├── wrangler.jsonc      # Cloudflare Workers 設定
 └── package.json
 ```
 
