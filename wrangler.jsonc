@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jaws-ug-saga-bc-reference",
+  "compatibility_date": "2026-12-01",
+  // 静的サイトなので Worker スクリプトは持たず、dist をそのまま配信する
+  "assets": {
+    "directory": "./dist"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
