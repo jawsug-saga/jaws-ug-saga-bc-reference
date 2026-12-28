@@ -13,6 +13,42 @@ const actors = [
   { emoji: '🐶', name: 'Bad Doggo', target: 'ID・アクセス管理' },
 ];
 
+const securityBuilderGroups = [
+  {
+    label: '無料',
+    cards: [
+      { name: 'Amazon CloudWatch', count: 5 },
+      { name: 'Amazon EventBridge', count: 5 },
+      { name: 'AWS Lambda', count: 4 },
+      { name: 'AWS CloudTrail', count: 3 },
+      { name: 'Amazon VPC', count: 2 },
+    ],
+  },
+  {
+    label: 'コスト 1',
+    cards: [
+      { name: 'AWS IAM', count: 6 },
+      { name: 'Amazon GuardDuty', count: 5 },
+      { name: 'AWS Config', count: 5 },
+      { name: 'AWS Organizations', count: 4 },
+      { name: 'AWS Shield Advanced', count: 3 },
+      { name: 'AWS WAF', count: 3 },
+      { name: 'AWS KMS', count: 3 },
+      { name: 'AWS Secrets Manager', count: 3 },
+      { name: 'AWS Network Firewall', count: 3 },
+      { name: 'Amazon Inspector', count: 3 },
+      { name: 'Amazon Detective', count: 3 },
+      { name: 'AWS Security Hub', count: 3 },
+    ],
+  },
+  {
+    label: 'コスト 3',
+    cards: [
+      { name: 'AWS Systems Manager', count: 3 },
+    ],
+  },
+];
+
 const securitySources: Source[] = [
   { label: 'AWS BuilderCards セキュリティ拡張パック ポケットガイド (Qiita)', href: 'https://qiita.com/AyaKunisawa/items/b1e0f43e8ab9b49ba053' },
   { label: 'AWS Security Fundamentals with AWS BuilderCards Security Expansion Pack (DEV Community)', href: 'https://dev.to/aws-builders/aws-security-fundamentals-with-aws-buildercards-security-expansion-pack-1c37' },
@@ -109,7 +145,7 @@ const otherPacks = [
   </p>
 
   <p class="text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-lg p-3 mb-8" data-testid="expansions-wip">
-    🚧 Builder's Galore 以外のカード一覧は準備中です。情報が確認でき次第追加します。
+    🚧 Security のイベントカードと、Resilience・Generative AI・Frugal Architect のカード一覧は準備中です。情報が確認でき次第追加します。
   </p>
 
   <div class="space-y-8">
@@ -132,11 +168,33 @@ const otherPacks = [
         <div>
           <h3 class="font-bold mb-2">📦 内容物</h3>
           <ul class="grid sm:grid-cols-2 gap-2 text-sm">
+            <li class="bg-gray-50 rounded-lg p-3">🧩 Builder カード 66 枚（18 種類）</li>
             <li class="bg-gray-50 rounded-lg p-3">🃏 イベントカード 40 枚（ペットアクター 4 種 × 10 枚）</li>
             <li class="bg-gray-50 rounded-lg p-3">💀 PWNED カード 10 枚</li>
             <li class="bg-gray-50 rounded-lg p-3">🎲 サイコロ 1 個</li>
             <li class="bg-gray-50 rounded-lg p-3">🗺️ プレイマット（コンソール、プレイヤーマット）</li>
           </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-2">🧩 Builder カード（66 枚）</h3>
+          <p class="text-sm text-gray-600 mb-3">右上に「Security」のラベルが付いたカードです。獲得コストごとにまとめています。</p>
+          <div class="space-y-4">
+            {securityBuilderGroups.map((g) => (
+              <div>
+                <p class="text-sm font-bold text-gray-600 mb-2">{g.label}（{g.cards.reduce((n, c) => n + c.count, 0)} 枚）</p>
+                <ul class="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm">
+                  {g.cards.map((c) => (
+                    <li class="flex justify-between bg-gray-50 rounded-lg p-3">
+                      <span>{c.name}</span>
+                      <span class="font-bold">×{c.count}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p class="text-xs text-gray-500 mt-2">枚数は実物のカードと写真をもとに数えたもので、一部に推定を含みます。</p>
         </div>
 
         <div>
@@ -181,7 +239,7 @@ const otherPacks = [
                   <li>⚠️ 片方だけ満たす → 次のターンの手札が 5 枚から 4 枚に減る</li>
                   <li>❌ どちらも満たさない → PWNED カードを受け取る</li>
                 </ul>
-                <p class="text-xs text-gray-500 mt-1">上記は代表的な例です。出典によって説明が異なるため、実際の結果はイベントカードの IMPACT 欄に従ってください。</p>
+                <p class="text-xs text-gray-500 mt-1">上記は代表的な例で、結果はカードごとに異なります。たとえば「猫を被ったニャンPT攻撃」では、両方満たすと次のターンを 6 枚で開始、片方だけなら影響なし、どちらも満たさないと PWNED カード 1 枚です。実際の結果はイベントカードの IMPACT 欄に従ってください。</p>
               </div>
             </div>
           </div>
@@ -205,6 +263,7 @@ const otherPacks = [
         <div class="text-xs text-gray-500">
           <p class="font-semibold mb-1">出典・参考</p>
           <ul class="space-y-0.5">
+            <li>実物のカード（日本語版）</li>
             {securitySources.map((s) => (
               <li><a href={s.href} class="underline hover:text-gray-700" target="_blank" rel="noopener">{s.label}</a></li>
             ))}
