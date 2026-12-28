@@ -1,0 +1,93 @@
+---
+import { langPaths, useLang } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const getStaticPaths = () => langPaths;
+const { lang, t, path } = useLang(Astro.params.lang);
+---
+
+<BaseLayout lang={lang} title={t("ホーム")}>
+  <section class="text-center py-12 md:py-20">
+    <h1 class="text-3xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+      AWS BuilderCards v2<br class="md:hidden" /> {t("初心者リファレンス")}
+    </h1>
+    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
+      {t("カードの組み合わせに迷ったら、ここを見ればOK。")}<br />
+      {t("36種・143枚のカードを使いこなして、アーキテクチャを組み立てよう。")}
+    </p>
+    <div class="flex flex-wrap justify-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-12">
+      <span class="bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1">{t("全36サービス")}</span>
+      <span class="bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1">{t("143枚")}</span>
+      <span class="bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1">{t("10カテゴリ")}</span>
+    </div>
+  </section>
+
+  <section class="grid md:grid-cols-3 gap-6 mb-16" data-testid="nav-cards">
+    <a
+      href={path("/cards/")}
+      class="group block bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md hover:border-aws-compute transition-all"
+      data-testid="link-cards"
+    >
+      <div class="text-3xl mb-3">📋</div>
+      <h2 class="text-xl font-bold mb-2 group-hover:text-aws-compute dark:group-hover:text-orange-300 transition-colors">{t("全カード一覧")}</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-300">{t("36サービスカードをカテゴリ別に一覧。枚数とコストカードを確認。")}</p>
+    </a>
+    <a
+      href={path("/cheatsheet/")}
+      class="group block bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md hover:border-aws-integration transition-all"
+      data-testid="link-cheatsheet"
+    >
+      <div class="text-3xl mb-3">🔗</div>
+      <h2 class="text-xl font-bold mb-2 group-hover:text-aws-integration dark:group-hover:text-orange-300 transition-colors">{t("チートシート")}</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-300">{t("迷ったらこの組み合わせ。EC2・Lambda・S3を中心としたコンボ集。")}</p>
+    </a>
+    <a
+      href={path("/guide/")}
+      class="group block bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md hover:border-aws-analytics transition-all"
+      data-testid="link-guide"
+    >
+      <div class="text-3xl mb-3">📖</div>
+      <h2 class="text-xl font-bold mb-2 group-hover:text-aws-analytics dark:group-hover:text-orange-300 transition-colors">{t("初心者ガイド")}</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-300">{t("公式ルールに沿った手番の流れと、最初のゲームで役立つ戦略をまとめて解説。")}</p>
+    </a>
+  </section>
+
+  <a
+    href={path("/expansions/")}
+    class="group flex items-center gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5 mb-12 hover:shadow-md hover:border-aws-security transition-all"
+    data-testid="link-expansions"
+  >
+    <div class="text-3xl">🧩</div>
+    <div>
+      <h2 class="text-lg font-bold group-hover:text-aws-security dark:group-hover:text-orange-300 transition-colors">{t("拡張パック")}</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-300">{t("Security / Resilience / Generative AI など、基本セットに追加して遊べる拡張パックの概要。")}</p>
+    </div>
+  </a>
+
+  <section class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 md:p-8 mb-12">
+    <h2 class="text-xl font-bold mb-4">{t("BuilderCards v2 とは？")}</h2>
+    <div class="space-y-3 text-gray-700 dark:text-gray-200 text-sm md:text-base">
+      <p>
+        {t("AWS BuilderCards は、AWSサービスの組み合わせを学べるカードゲームです。サービスカードを集めてアーキテクチャを組み、生み出したクレジットで Well-Architected カードを獲得してポイントを競います。")}
+      </p>
+      <p>{t("デッキは3種類のカードで構成されています：")}</p>
+      <div class="grid sm:grid-cols-3 gap-4 mt-4">
+        <div class="bg-blue-50 dark:bg-blue-950/40 rounded-lg p-4">
+          <p class="font-bold text-blue-900 dark:text-blue-200">{t("Starter カード")}</p>
+          <p class="text-2xl font-bold text-blue-600 dark:text-blue-400">{t("40枚")}</p>
+          <p class="text-xs text-blue-700 dark:text-blue-300 mt-1">{t("各プレイヤーの初期デッキ")}</p>
+        </div>
+        <div class="bg-orange-50 dark:bg-orange-950/40 rounded-lg p-4">
+          <p class="font-bold text-orange-900 dark:text-orange-200">{t("Builder カード")}</p>
+          <p class="text-2xl font-bold text-orange-600 dark:text-orange-400">{t("91枚")}</p>
+          <p class="text-xs text-orange-700 dark:text-orange-300 mt-1">{t("サービスカード（メインのデッキ）")}</p>
+        </div>
+        <div class="bg-green-50 dark:bg-green-950/40 rounded-lg p-4">
+          <p class="font-bold text-green-900 dark:text-green-200">{t("Well-Architected カード")}</p>
+          <p class="text-2xl font-bold text-green-600 dark:text-green-400">{t("12枚")}</p>
+          <p class="text-xs text-green-700 dark:text-green-300 mt-1">{t("勝敗を決めるポイント")}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

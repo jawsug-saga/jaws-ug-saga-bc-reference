@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  // 印刷は常にライト表示にする。:where で詳細度を上げず、hover: などの指定を優先させる
+  darkMode: ['variant', '@media not print { &:where(.dark, .dark *) }'],
   theme: {
     extend: {
       colors: {
