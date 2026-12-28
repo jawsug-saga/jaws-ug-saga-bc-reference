@@ -20,6 +20,31 @@ const securitySources: Source[] = [
   { label: '日本語ルールブック（JAWS-UG Chiba 作成）', href: 'https://drive.google.com/file/d/1EZ2A2ixkde1GoalvvUanH7TpTcDhXzI3/view?usp=sharing' },
 ];
 
+const galoreBuilderCards = [
+  { name: 'Amazon CloudWatch', count: 3 },
+  { name: 'Amazon OpenSearch Service', count: 2 },
+  { name: 'Amazon API Gateway', count: 2 },
+  { name: 'Amazon EventBridge', count: 2 },
+];
+
+// 1 人分（10 枚）。4 人分で 40 枚
+const galoreStarterCards = [
+  { name: 'Amazon EC2', count: 2 },
+  { name: 'AWS Lambda', count: 1 },
+  { name: 'Amazon EKS', count: 1 },
+  { name: 'Amazon RDS', count: 1 },
+  { name: 'Amazon SQS', count: 1 },
+  { name: 'Amazon S3', count: 1 },
+  { name: 'Amazon VPC', count: 1 },
+  { name: 'AWS Directory Service', count: 1 },
+  { name: 'Amazon CloudWatch', count: 1 },
+];
+
+const galoreSources: Source[] = [
+  { label: 'Amazon.co.uk 商品ページ', href: 'https://www.amazon.co.uk/AWS-BuilderCards-Builders-Expansion-English/dp/B0G448JH1Y' },
+  { label: 'AWS Security Fundamentals with AWS BuilderCards Security Expansion Pack (DEV Community)', href: 'https://dev.to/aws-builders/aws-security-fundamentals-with-aws-buildercards-security-expansion-pack-1c37' },
+];
+
 const otherPacks = [
   {
     name: 'Resilience Expansion',
@@ -60,24 +85,6 @@ const otherPacks = [
     ],
   },
   {
-    name: "Builder's Galore",
-    emoji: '☁️',
-    color: 'border-sky-500',
-    summary:
-      'クラウドネイティブなアーキテクチャに焦点を当てた拡張。Security 拡張と一緒に re:Invent 2025 で初公開された。',
-    notes: [
-      'Security 拡張と併用すると、オンプレミスの Starter カードなしのクラウドネイティブな状態から始められる',
-      '単体では遊べない。基本セットが必要',
-      '内容物（Amazon.co.uk の商品情報）：Starter カード 40 枚、Well-Architected カード 5 枚、Builder カード 9 枚、早見表 1 枚',
-      '各カードの内容とルールの詳細は確認できていない',
-    ],
-    sources: [
-      { label: 'Amazon.co.uk 商品ページ', href: 'https://www.amazon.co.uk/AWS-BuilderCards-Builders-Expansion-English/dp/B0G448JH1Y' },
-      { label: 'DEV Community', href: 'https://dev.to/aws-builders/aws-security-fundamentals-with-aws-buildercards-security-expansion-pack-1c37' },
-      { label: 'Qiita', href: 'https://qiita.com/AyaKunisawa/items/b1e0f43e8ab9b49ba053' },
-    ],
-  },
-  {
     name: 'Frugal Architect Expansion',
     emoji: '💰',
     color: 'border-orange-500',
@@ -97,12 +104,12 @@ const otherPacks = [
   <h1 class="text-2xl md:text-3xl font-bold mb-2">拡張パック</h1>
   <p class="text-gray-600 mb-4">基本セットに追加して遊べる拡張パックの概要</p>
   <p class="text-sm text-gray-500 bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-3">
-    ⚠️ 拡張パックには公式のカードリストが公開されていないものが多く、このページは公開されている記事をもとにまとめています。
+    ⚠️ 拡張パックには公式のカードリストが公開されていないものが多く、このページは公開されている記事や実物のカードをもとにまとめています。
     内容は変わる場合があるため、最新の情報は各出典を確認してください。拡張パックのカードは「カード一覧」ページには含めていません。
   </p>
 
   <p class="text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-lg p-3 mb-8" data-testid="expansions-wip">
-    🚧 各パックのカード一覧は準備中です。情報が確認でき次第追加します。
+    🚧 Builder's Galore 以外のカード一覧は準備中です。情報が確認でき次第追加します。
   </p>
 
   <div class="space-y-8">
@@ -206,10 +213,87 @@ const otherPacks = [
       </div>
     </section>
 
+    <!-- Builder's Galore -->
+    <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 md:p-6" data-testid="pack-galore">
+      <h2 class="text-xl font-bold mb-1">☁️ Builder's Galore</h2>
+      <p class="text-sm text-gray-500 mb-4">re:Invent 2025 で初公開 / 日本語の早見表あり</p>
+
+      <div class="space-y-5 text-sm md:text-base text-gray-700">
+        <p>
+          クラウドネイティブなアーキテクチャに焦点を当てた拡張です。
+          オンプレミスのスターターカードを AWS サービスのスターターカードに差し替えて始めます。
+        </p>
+
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+          <p class="font-bold text-red-800">単体では遊べません</p>
+          <p class="text-sm mt-1">基本セットと組み合わせて使います。</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-2">🃏 Builder カード（9 枚）</h3>
+            <ul class="grid sm:grid-cols-2 gap-2 text-sm">
+              {galoreBuilderCards.map((c) => (
+                <li class="flex justify-between bg-gray-50 rounded-lg p-3">
+                  <span>{c.name}</span>
+                  <span class="font-bold">×{c.count}</span>
+                </li>
+              ))}
+            </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-2">🎴 スターターカード（40 枚 = 10 枚 × 4 人分）</h3>
+          <p class="text-sm text-gray-600 mb-2">1 人分の内訳</p>
+            <ul class="grid sm:grid-cols-2 gap-2 text-sm">
+              {galoreStarterCards.map((c) => (
+                <li class="flex justify-between bg-gray-50 rounded-lg p-3">
+                  <span>{c.name}</span>
+                  <span class="font-bold">×{c.count}</span>
+                </li>
+              ))}
+            </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-2">🏆 Well-Architected カード（5 枚）</h3>
+          <p class="text-sm bg-gray-50 rounded-lg p-3">14 ポイントで獲得でき、<strong>6 ポイント</strong>が得られます。</p>
+        </div>
+
+        <p class="text-sm text-gray-600">このほかに、早見表が 1 枚入っています。</p>
+
+        <div>
+          <h3 class="font-bold mb-2">🔧 準備</h3>
+          <ol class="text-sm space-y-1 list-decimal pl-5">
+            <li>基本セットのスターターカードをすべて取り除く</li>
+            <li>各プレイヤーに、上記のスターターカードを 10 枚ずつ配る</li>
+            <li>1 ポイントの Well-Architected カードを取り除き、6 ポイントの Well-Architected カードを追加する</li>
+            <li>残りの BuilderCards を、基本セットの BuilderCards と合わせてシャッフルする</li>
+          </ol>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <h3 class="font-bold text-blue-800 mb-1">📝 ルールの変更点</h3>
+          <p class="text-sm">
+            スターターカードは退役できません。Console 上の BuilderCards は、ルールブックの上級ルールに従って退役できます。
+          </p>
+        </div>
+
+        <div class="text-xs text-gray-500">
+          <p class="font-semibold mb-1">出典・参考</p>
+          <ul class="space-y-0.5">
+            <li>実物のカードと付属の早見表（日本語版）</li>
+            {galoreSources.map((s) => (
+              <li><a href={s.href} class="underline hover:text-gray-700" target="_blank" rel="noopener">{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- Other packs -->
     <section>
       <h2 class="text-xl font-bold mb-3">その他の拡張パック</h2>
-      <div class="grid md:grid-cols-2 gap-4">
+      <div class="grid md:grid-cols-3 gap-4">
         {otherPacks.map((p) => (
           <div class={`bg-white rounded-xl shadow-sm border border-gray-200 border-t-4 ${p.color} p-5 flex flex-col`} data-testid={`pack-${p.name}`}>
             <h3 class="font-bold text-lg mb-2">{p.emoji} {p.name}</h3>
