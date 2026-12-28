@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
 
 interface Source {
   label: string;
@@ -12,6 +13,36 @@ const actors = [
   { emoji: '🐱', name: 'Inside Cat', target: 'データ・データベース' },
   { emoji: '🐶', name: 'Bad Doggo', target: 'ID・アクセス管理' },
 ];
+
+// Shield Advanced は専用アイコンがないため AWS Shield のものを使う
+const cardIcons: Record<string, string> = {
+  'Amazon API Gateway': 'Arch_Amazon-API-Gateway_64.svg',
+  'Amazon CloudWatch': 'Arch_Amazon-CloudWatch_64.svg',
+  'Amazon Detective': 'Arch_Amazon-Detective_64.svg',
+  'Amazon EC2': 'Arch_Amazon-EC2_64.svg',
+  'Amazon EKS': 'Arch_Amazon-Elastic-Kubernetes-Service_64.svg',
+  'Amazon EventBridge': 'Arch_Amazon-EventBridge_64.svg',
+  'Amazon GuardDuty': 'Arch_Amazon-GuardDuty_64.svg',
+  'Amazon Inspector': 'Arch_Amazon-Inspector_64.svg',
+  'Amazon OpenSearch Service': 'Arch_Amazon-OpenSearch-Service_64.svg',
+  'Amazon RDS': 'Arch_Amazon-RDS_64.svg',
+  'Amazon S3': 'Arch_Amazon-Simple-Storage-Service_64.svg',
+  'Amazon SQS': 'Arch_Amazon-Simple-Queue-Service_64.svg',
+  'Amazon VPC': 'Arch_Amazon-Virtual-Private-Cloud_64.svg',
+  'AWS CloudTrail': 'Arch_AWS-CloudTrail_64.svg',
+  'AWS Config': 'Arch_AWS-Config_64.svg',
+  'AWS Directory Service': 'Arch_AWS-Directory-Service_64.svg',
+  'AWS IAM': 'Arch_AWS-Identity-and-Access-Management_64.svg',
+  'AWS KMS': 'Arch_AWS-Key-Management-Service_64.svg',
+  'AWS Lambda': 'Arch_AWS-Lambda_64.svg',
+  'AWS Network Firewall': 'Arch_AWS-Network-Firewall_64.svg',
+  'AWS Organizations': 'Arch_AWS-Organizations_64.svg',
+  'AWS Secrets Manager': 'Arch_AWS-Secrets-Manager_64.svg',
+  'AWS Security Hub': 'Arch_AWS-Security-Hub_64.svg',
+  'AWS Shield Advanced': 'Arch_AWS-Shield_64.svg',
+  'AWS Systems Manager': 'Arch_AWS-Systems-Manager_64.svg',
+  'AWS WAF': 'Arch_AWS-WAF_64.svg',
+};
 
 const securityBuilderGroups = [
   {
@@ -185,8 +216,9 @@ const otherPacks = [
                 <p class="text-sm font-bold text-gray-600 mb-2">{g.label}（{g.cards.reduce((n, c) => n + c.count, 0)} 枚）</p>
                 <ul class="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm">
                   {g.cards.map((c) => (
-                    <li class="flex justify-between bg-gray-50 rounded-lg p-3">
-                      <span>{c.name}</span>
+                    <li class="flex items-center gap-3 bg-gray-50 rounded-lg p-3">
+                      <ServiceIcon name={cardIcons[c.name]} size={32} />
+                      <span class="flex-1">{c.name}</span>
                       <span class="font-bold">×{c.count}</span>
                     </li>
                   ))}
@@ -292,8 +324,9 @@ const otherPacks = [
           <h3 class="font-bold mb-2">🃏 Builder カード（9 枚）</h3>
             <ul class="grid sm:grid-cols-2 gap-2 text-sm">
               {galoreBuilderCards.map((c) => (
-                <li class="flex justify-between bg-gray-50 rounded-lg p-3">
-                  <span>{c.name}</span>
+                <li class="flex items-center gap-3 bg-gray-50 rounded-lg p-3">
+                  <ServiceIcon name={cardIcons[c.name]} size={32} />
+                  <span class="flex-1">{c.name}</span>
                   <span class="font-bold">×{c.count}</span>
                 </li>
               ))}
@@ -305,8 +338,9 @@ const otherPacks = [
           <p class="text-sm text-gray-600 mb-2">1 人分の内訳</p>
             <ul class="grid sm:grid-cols-2 gap-2 text-sm">
               {galoreStarterCards.map((c) => (
-                <li class="flex justify-between bg-gray-50 rounded-lg p-3">
-                  <span>{c.name}</span>
+                <li class="flex items-center gap-3 bg-gray-50 rounded-lg p-3">
+                  <ServiceIcon name={cardIcons[c.name]} size={32} />
+                  <span class="flex-1">{c.name}</span>
                   <span class="font-bold">×{c.count}</span>
                 </li>
               ))}
