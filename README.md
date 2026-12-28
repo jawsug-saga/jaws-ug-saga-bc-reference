@@ -27,7 +27,7 @@ npm run build
 
 ## デプロイ
 
-Cloudflare Workers（jawsug-saga アカウント）にデプロイします。公開 URL は https://jaws-ug-saga-bc-reference.jawsug-saga.workers.dev です。
+Cloudflare Workers（jawsug-saga アカウント）にデプロイします。公開 URL は https://builder-cards.jawsug-saga.workers.dev です。
 
 ```bash
 npm run deploy
