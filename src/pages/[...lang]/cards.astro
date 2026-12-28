@@ -2,6 +2,7 @@
 import { langPaths, useLang } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceIcon from '../../components/ServiceIcon.astro';
+import CardTooltip from '../../components/CardTooltip.astro';
 import { cards, categoryLabels, categoryColors, type Category, getTotalCards } from '../../data/cards';
 
 const categories = Object.keys(categoryLabels) as Category[];
@@ -62,6 +63,7 @@ const { lang, t, path } = useLang(Astro.params.lang);
               <div
                 class="relative group flex items-center gap-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 hover:shadow-md hover:border-gray-300 dark:hover:border-gray-500 transition-all cursor-pointer"
                 data-testid={`card-${card.id}`}
+                data-tooltip-card
               >
                 {card.icon ? (
                   <ServiceIcon name={card.icon} size={40} />
@@ -77,11 +79,7 @@ const { lang, t, path } = useLang(Astro.params.lang);
                     <span>{t("{n}枚", { n: card.count })}</span>
                   </div>
                 </div>
-                {/* Tooltip */}
-                <div class="tooltip-bubble absolute left-0 right-0 top-full mt-2 z-30 hidden group-hover:block bg-gray-900 dark:bg-black text-white text-xs rounded-lg p-3 shadow-lg leading-relaxed">
-                  <div class="absolute -top-1.5 left-6 w-3 h-3 bg-gray-900 dark:bg-black rotate-45"></div>
-                  {t(card.description)}
-                </div>
+                <CardTooltip text={t(card.description)} />
               </div>
             ))}
           </div>
@@ -89,40 +87,4 @@ const { lang, t, path } = useLang(Astro.params.lang);
       );
     })}
   </div>
-
-  <style>
-    .tooltip-bubble {
-      pointer-events: none;
-    }
-    @media (max-width: 640px) {
-      .tooltip-bubble {
-        left: -0.5rem !important;
-        right: -0.5rem !important;
-      }
-    }
-  </style>
-
-  <script>
-    // Mobile tap to toggle tooltip
-    document.querySelectorAll('[data-testid^="card-"]').forEach((card) => {
-      card.addEventListener('click', (e) => {
-        const tooltip = card.querySelector('.tooltip-bubble');
-        if (!tooltip) return;
-        // Close all other tooltips
-        document.querySelectorAll('.tooltip-bubble.show').forEach((t) => {
-          if (t !== tooltip) t.classList.remove('show');
-        });
-        tooltip.classList.toggle('show');
-      });
-    });
-    // Close tooltip when tapping outside
-    document.addEventListener('click', (e) => {
-      const target = e.target as HTMLElement;
-      if (!target.closest('[data-testid^="card-"]')) {
-        document.querySelectorAll('.tooltip-bubble.show').forEach((t) => {
-          t.classList.remove('show');
-        });
-      }
-    });
-  </script>
 </BaseLayout>

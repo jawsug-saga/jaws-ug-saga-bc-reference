@@ -1,7 +1,8 @@
 ---
 import { langPaths, useLang } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ServiceIcon from '../../components/ServiceIcon.astro';
+import ExpansionCard from '../../components/ExpansionCard.astro';
+import { cards } from '../../data/cards';
 
 interface Source {
   label: string;
@@ -44,6 +45,31 @@ const cardIcons: Record<string, string> = {
   'AWS Systems Manager': 'Arch_AWS-Systems-Manager_64.svg',
   'AWS WAF': 'Arch_AWS-WAF_64.svg',
 };
+
+// 基本セットにないサービスの説明
+const extraDescriptions: Record<string, string> = {
+  'Amazon Detective': 'ログを自動で集めて関連づけ、セキュリティ上の問題の原因や影響範囲を調査しやすくする。',
+  'Amazon GuardDuty': 'AWS のログや通信を継続的に分析し、不正アクセスやマルウェアなどの脅威を検出する。',
+  'Amazon Inspector': 'EC2、コンテナイメージ、Lambda の脆弱性や意図しないネットワーク公開を自動で検査する。',
+  'AWS Config': 'AWS リソースの設定変更を記録し、ルールに沿っているかを継続的に評価する。',
+  'AWS Directory Service': 'AWS 上で使えるマネージド Microsoft Active Directory。既存のユーザー管理やドメイン参加を引き継げる。',
+  'AWS IAM': '誰がどの AWS リソースに何をできるかを制御する。ユーザー、ロール、ポリシーで権限を管理する。',
+  'AWS KMS': 'データの暗号化に使う鍵を作成・管理する。多くの AWS サービスと連携して保存データを暗号化できる。',
+  'AWS Network Firewall': 'VPC の通信を検査し、不正な通信を遮断するマネージドファイアウォール。',
+  'AWS Organizations': '複数の AWS アカウントを一元管理する。組織全体に権限の上限を設定し、請求もまとめられる。',
+  'AWS Secrets Manager': 'パスワードや API キーを安全に保管する。自動ローテーションで定期的に更新できる。',
+  'AWS Security Hub': '複数のセキュリティサービスの検出結果を集約し、優先して対応すべき問題を見つけやすくする。',
+  'AWS Shield Advanced': 'DDoS 攻撃への高度な保護を提供する有料サービス。専門チームの支援も受けられる。',
+  'AWS WAF': 'Web アプリへのリクエストを検査し、SQL インジェクションやクロスサイトスクリプティングなどの攻撃を防ぐ。',
+};
+
+// 基本セットと同じサービスは、カード一覧の説明を使う
+function describe(name: string): string {
+  const base = cards.find((c) => c.name === name || `Amazon ${c.name}` === name);
+  const text = base?.description ?? extraDescriptions[name];
+  if (!text) throw new Error(`カードの説明がありません: ${name}`);
+  return text;
+}
 
 const securityBuilderGroups = [
   {
@@ -222,11 +248,7 @@ const { lang, t, path } = useLang(Astro.params.lang);
                 <p class="text-sm font-bold text-gray-600 dark:text-gray-300 mb-2">{t(g.label)} {t("（{n} 枚）", { n: g.cards.reduce((n, c) => n + c.count, 0) })}</p>
                 <ul class="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm">
                   {g.cards.map((c) => (
-                    <li class="flex items-center gap-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3">
-                      <ServiceIcon name={cardIcons[c.name]} size={32} />
-                      <span class="flex-1">{c.name}</span>
-                      <span class="font-bold">×{c.count}</span>
-                    </li>
+                    <ExpansionCard name={c.name} count={c.count} icon={cardIcons[c.name]} description={t(describe(c.name))} />
                   ))}
                 </ul>
               </div>
@@ -327,11 +349,7 @@ const { lang, t, path } = useLang(Astro.params.lang);
           <h3 class="font-bold mb-2">{t("🃏 Builder カード（9 枚）")}</h3>
             <ul class="grid sm:grid-cols-2 gap-2 text-sm">
               {galoreBuilderCards.map((c) => (
-                <li class="flex items-center gap-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3">
-                  <ServiceIcon name={cardIcons[c.name]} size={32} />
-                  <span class="flex-1">{c.name}</span>
-                  <span class="font-bold">×{c.count}</span>
-                </li>
+                <ExpansionCard name={c.name} count={c.count} icon={cardIcons[c.name]} description={t(describe(c.name))} />
               ))}
             </ul>
         </div>
@@ -341,11 +359,7 @@ const { lang, t, path } = useLang(Astro.params.lang);
           <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">{t("1 人分の内訳")}</p>
             <ul class="grid sm:grid-cols-2 gap-2 text-sm">
               {galoreStarterCards.map((c) => (
-                <li class="flex items-center gap-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3">
-                  <ServiceIcon name={cardIcons[c.name]} size={32} />
-                  <span class="flex-1">{c.name}</span>
-                  <span class="font-bold">×{c.count}</span>
-                </li>
+                <ExpansionCard name={c.name} count={c.count} icon={cardIcons[c.name]} description={t(describe(c.name))} />
               ))}
             </ul>
         </div>
